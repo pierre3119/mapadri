@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<!-- MapAdri – © 2026 Pierre DULOY – https://github.com/pierre3119/mapadri -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="author" content="Pierre DULOY">
+  <meta name="theme-color" content="#16205c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>MapAdri – Le tour du monde des drapeaux</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8D%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="loading">
+
+  <canvas id="globe" aria-label="La Terre en 3D"></canvas>
+  <div id="pins" aria-hidden="true"></div>
+  <div id="capital" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.4l-6.3 3.5 1.5-7L1.9 9.1 9 8.3z"/></svg>
+    <span id="capital-name"></span>
+  </div>
+
+  <!-- Chargement -->
+  <div id="loading">
+    <div class="spin">🌍</div>
+    <p id="loading-text">La Terre arrive…</p>
+    <div class="bar"><div id="bar"></div></div>
+  </div>
+
+  <!-- Boutons toujours présents -->
+  <button id="btn-home" class="fab" type="button" aria-label="Accueil">🏠</button>
+  <button id="btn-settings" class="fab" type="button" aria-label="Réglages (pour les parents)">⚙️</button>
+  <div id="top-right">
+    <div id="score" class="pill" aria-label="Étoiles gagnées">⭐ <b id="score-n">0</b></div>
+    <button id="btn-style" class="fab" type="button" aria-label="Vue satellite" aria-pressed="false">🛰️</button>
+    <button id="btn-full" class="fab" type="button" aria-label="Plein écran">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+    <button id="btn-sound" class="fab" type="button" aria-label="Son">🔊</button>
+  </div>
+  <div id="zoom">
+    <button id="btn-zin" class="fab" type="button" aria-label="Zoomer">➕</button>
+    <button id="btn-zout" class="fab" type="button" aria-label="Dézoomer">➖</button>
+  </div>
+
+  <!-- Accueil -->
+  <section id="home" class="panel">
+    <div class="title">
+      <h1><span>M</span><span>a</span><span>p</span><span>A</span><span>d</span><span>r</span><span>i</span></h1>
+      <p>Le tour du monde des drapeaux</p>
+    </div>
+    <div class="choices four">
+      <button id="go-explore" class="big explore" type="button"><span class="ico">🔍</span><span class="txt">Explorer</span></button>
+      <button id="go-trip" class="big trip" type="button"><span class="ico">✈️</span><span class="txt">Voyage</span></button>
+      <button id="go-play" class="big play" type="button"><span class="ico">🎮</span><span class="txt">Jouer</span></button>
+      <button id="go-all" class="big all" type="button"><span class="ico">🏆</span><span class="txt">Continents</span></button>
+    </div>
+  </section>
+
+  <!-- Choix du niveau -->
+  <section id="levels" class="panel">
+    <div class="title"><h2>Choisis ton niveau</h2></div>
+    <div class="choices">
+      <button class="big l1" type="button" data-level="1"><span class="ico">🐣</span><span class="txt">Facile</span><small id="n-l1"></small></button>
+      <button class="big l2" type="button" data-level="2"><span class="ico">🦊</span><span class="txt">Moyen</span><small id="n-l2"></small></button>
+      <button class="big l3" type="button" data-level="3"><span class="ico">🦁</span><span class="txt">Expert</span><small id="n-l3"></small></button>
+    </div>
+  </section>
+
+  <!-- Jeu « tous les drapeaux » : choix du continent (boutons créés par app.js) -->
+  <section id="conts" class="panel">
+    <div class="title"><h2>Trouve tous les drapeaux !</h2></div>
+    <div id="conts-list" class="choices many"></div>
+  </section>
+
+  <!-- Voyage : le petit bonhomme visite les pays tout seul -->
+  <aside id="trip" aria-live="polite">
+    <div class="thead">
+      <img id="trip-flag" alt="">
+      <div class="tname"><small id="trip-step"></small><h2 id="trip-name"></h2></div>
+    </div>
+    <div id="trip-photo">
+      <div id="trip-bg"></div>
+      <div id="trip-imgs"></div>
+      <div id="trip-way"><span>✈️</span>En route…</div>
+      <div id="trip-caption"></div>
+      <div id="trip-dots"></div>
+    </div>
+    <small id="trip-credit"></small>
+    <p id="trip-fact"><span class="ico"></span><span class="txt"></span></p>
+    <div class="tctrl">
+      <button id="trip-prev" class="fab small" type="button" aria-label="Pays précédent">⏮️</button>
+      <button id="trip-pause" class="fab" type="button" aria-label="Pause">⏸️</button>
+      <button id="trip-next" class="fab small" type="button" aria-label="Pays suivant">⏭️</button>
+    </div>
+  </aside>
+
+  <!-- Exploration -->
+  <div id="tip" class="bubble">👆 Touche un pays !</div>
+  <aside id="card" aria-live="polite">
+    <button id="card-speak" class="fab small" type="button" aria-label="Écouter">🔊</button>
+    <button id="card-close" class="fab small" type="button" aria-label="Fermer">✕</button>
+    <div class="head">
+      <div class="flagbox"><img id="card-flag" alt=""></div>
+      <h2 id="card-name"></h2>
+    </div>
+    <ul id="card-rows"></ul>
+  </aside>
+
+  <!-- Jeu -->
+  <div id="target">
+    <img id="target-flag" alt="Drapeau à trouver">
+    <div class="q"><span id="target-q">Où est</span><b id="target-name"></b><small id="target-count"></small></div>
+    <button id="target-speak" class="fab small" type="button" aria-label="Répéter la question">🔊</button>
+  </div>
+  <div id="tray" aria-label="Drapeaux à trouver"></div>
+  <button id="btn-hint" class="fab hint" type="button" aria-label="Indice">💡</button>
+  <div id="toast"><img id="toast-flag" alt=""><span id="toast-text"></span></div>
+
+  <!-- Victoire -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="bravo" aria-hidden="true"></div>
+  <section id="win" class="panel">
+    <div class="winbox">
+      <div class="trophy">🏆</div>
+      <h2>Bravo, champion !</h2>
+      <p id="win-text"></p>
+      <div id="win-stars"></div>
+      <div class="choices">
+        <button id="win-again" class="big play" type="button"><span class="ico">🔁</span><span class="txt">Encore !</span></button>
+        <button id="win-home" class="big explore" type="button"><span class="ico">🏠</span><span class="txt">Accueil</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Réglages (pour les parents) : photo du bonhomme, remise à zéro, à propos -->
+  <section id="settings" aria-label="Réglages">
+    <div class="sheet">
+      <button id="set-close" class="fab small" type="button" aria-label="Fermer">✕</button>
+      <h2>Réglages <small>pour les parents</small></h2>
+
+      <div class="set-block">
+        <h3>🧒 Le petit bonhomme</h3>
+        <div id="head-view" class="set-row">
+          <div class="headbox"><img id="head-preview" alt="Tête du petit bonhomme"></div>
+          <div class="set-actions">
+            <button id="head-pick" class="pillbtn" type="button">📷 Choisir une photo</button>
+            <button id="head-reset" class="pillbtn ghost" type="button">↩️ Remettre le dessin d'origine</button>
+          </div>
+        </div>
+        <div id="head-edit">
+          <canvas id="head-canvas" width="450" height="600"></canvas>
+          <p id="head-help" class="hint"></p>
+          <label id="head-zoomrow" class="zoomrow"><span>➖</span><input id="head-zoom" type="range" min="0" max="100" value="0" aria-label="Zoom"><span>➕</span></label>
+          <div class="set-actions row">
+            <button id="head-cancel" class="pillbtn ghost" type="button">Annuler</button>
+            <button id="head-ok" class="pillbtn ok" type="button">✓ Valider</button>
+          </div>
+        </div>
+        <p id="head-note" class="hint">La photo reste sur cet appareil : elle n'est envoyée nulle part.</p>
+        <input id="head-file" type="file" accept="image/*">
+      </div>
+
+      <div class="set-block">
+        <h3>⭐ Les compteurs</h3>
+        <p id="set-counts"></p>
+        <button id="reset-ask" class="pillbtn danger" type="button">🗑️ Remettre à zéro</button>
+        <div id="reset-confirm">
+          <p>Effacer les étoiles, les médailles et la progression des continents et du voyage ?</p>
+          <div class="set-actions row">
+            <button id="reset-yes" class="pillbtn danger" type="button">Oui, tout effacer</button>
+            <button id="reset-no" class="pillbtn ghost" type="button">Non, annuler</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="set-block about">
+        <h3>ℹ️ À propos</h3>
+        <p><b>MapAdri</b> © 2026 Pierre DULOY</p>
+        <p><a id="about-link" href="https://github.com/pierre3119/mapadri" target="_blank" rel="noopener noreferrer">github.com/pierre3119/mapadri</a></p>
+        <p class="hint">Cartes, drapeaux, photos et autres crédits : voir les fichiers README et CREDITS-PHOTOS.</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="lib/three.min.js"></script>
+  <script src="data/world.js"></script>
+  <script src="data/countries.js"></script>
+  <script src="data/photos.js"></script>
+  <script src="data/earth.js"></script>
+  <script src="js/geo.js"></script>
+  <script src="js/globe.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/buddy.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

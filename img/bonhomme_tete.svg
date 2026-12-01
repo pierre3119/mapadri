@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 236">
+  <!-- Tête par défaut du petit bonhomme de MapAdri (dessin). Le menton est en bas, au milieu. -->
+  <path fill="#6f4426" d="M19 124C6 54 46 6 100 6s94 48 81 118l-14 22H33z"/>
+  <ellipse cx="25" cy="138" rx="14" ry="18" fill="#eeb892"/>
+  <ellipse cx="175" cy="138" rx="14" ry="18" fill="#eeb892"/>
+  <ellipse cx="25" cy="139" rx="7" ry="10" fill="#e0a37c"/>
+  <ellipse cx="175" cy="139" rx="7" ry="10" fill="#e0a37c"/>
+  <path fill="#f6cba8" d="M30 122c0-52 30-80 70-80s70 28 70 80c0 60-31 108-70 108S30 182 30 122z"/>
+  <path fill="#7d4c2a" d="M27 120C20 62 54 20 102 22c46 2 78 38 71 98-12-26-28-42-50-52-8 16-25 28-48 33-22 5-37 8-48 19z"/>
+  <path fill="none" stroke="#5d3a20" stroke-width="5" stroke-linecap="round" d="M56 121q14-9 28-3M116 118q14-6 28 3"/>
+  <ellipse cx="71" cy="145" rx="10" ry="12.5" fill="#2c2a3c"/>
+  <ellipse cx="129" cy="145" rx="10" ry="12.5" fill="#2c2a3c"/>
+  <circle cx="74.5" cy="140.5" r="3.6" fill="#fff"/>
+  <circle cx="132.5" cy="140.5" r="3.6" fill="#fff"/>
+  <circle cx="52" cy="172" r="14" fill="#ff9a9a" opacity=".5"/>
+  <circle cx="148" cy="172" r="14" fill="#ff9a9a" opacity=".5"/>
+  <path fill="none" stroke="#dc9870" stroke-width="5" stroke-linecap="round" d="M93 164q7 8 14 0"/>
+  <path fill="#8f2d3b" d="M66 181q34 16 68 0q-4 30-34 30t-34-30z"/>
+  <path fill="#fff" d="M71 183q29 11 58 0q-1 7-4 10q-25 8-50 0q-3-3-4-10z"/>
+  <path fill="#f2788a" d="M82 203q18-9 36 0q-8 8-18 8t-18-8z"/>
+</svg>

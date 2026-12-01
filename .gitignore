@@ -1,0 +1,6 @@
+# Photos personnelles (par exemple pour la tête du petit bonhomme) : elles restent sur
+# l'ordinateur et ne sont jamais publiées. On les choisit dans le jeu : Réglages > Choisir une photo.
+/mes-photos/
+
+# Fichiers de l'éditeur
+/.idea/
